@@ -32,3 +32,10 @@
 ```
 ## To do
 * verificar requests endpoints sin tener cookie
+## Consideraciones
+* Si se esta usando un proxy o tunel http agregar esta configuracion al `config.php` del moodle
+``` php
+// reemplazar el wwwroot que ya este en el config
+$CFG->wwwroot = 'https://66ac-181-208-58-162.ngrok-free.app/moodle'; // Use your ngrok URL here of course.
+$CFG->sslproxy = true;
+```
