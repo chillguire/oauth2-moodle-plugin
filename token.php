@@ -7,8 +7,12 @@ require_once ('lib.php');
 
 $server = oauth_get_server();
 
-// $token = $DB->get_record('external_tokens', array('userid' => $USER->id), 'token');
-// echo(print_r($token,true));
-
 // Handle a request for an OAuth2.0 Access Token and send the response to the client
-$server->handleTokenRequest(OAuth2\Request::createFromGlobals())->send();
+$res = $server->handleTokenRequest(OAuth2\Request::createFromGlobals());
+
+if ($res->getStatusCode() === 200 && $res->getParameter('access_token')) {
+	$token = $DB->get_record('external_tokens', array('userid' => $USER->id), 'token');
+	$res->setParameter('wstoken', $token->token);
+}
+
+$res->send();
