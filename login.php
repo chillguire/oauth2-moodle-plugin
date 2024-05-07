@@ -82,6 +82,7 @@ function generate_token()
     global $DB, $USER, $CFG;
 
     $tokenExists = $DB->get_record('external_tokens', array('userid' => $USER->id), 'token');
+
     if (!$tokenExists) {
         $service = $DB->get_record('external_services', array('shortname' => 'moodle_mobile_app'));
 
